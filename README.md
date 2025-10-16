@@ -34,9 +34,11 @@ It demonstrates skills in **UI design, state management (Bloc)**, and **local da
   Displays packages and special offers with discount tags and promotional prices.  
   Designed to highlight sales items and increase user engagement.
 ---
+## 📂 Project Structure
 
-## 🧩 Project Structure
+The project follows a clean, feature-driven directory structure to keep the codebase organized and maintainable.
 
+```
 lib/
 ├── core/
 │ ├── database/
@@ -57,7 +59,6 @@ lib/
 │ └── splash/
 ├── flutter_task_app.dart
 └── main.dart
----
 
 ## 🗄️ Local Database (SQLite)
 
