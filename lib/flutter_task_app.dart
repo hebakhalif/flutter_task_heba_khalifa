@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task_heba_khalifa/core/routing/app_router.dart';
 import 'package:flutter_task_heba_khalifa/core/routing/router.dart';
+import 'package:flutter_task_heba_khalifa/fetatures/home/data/repo/categories_repository.dart';
+import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/cubit/categories_cubit.dart';
 import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/cubit/products_cubit.dart';
 
 class FlutterTaskApp extends StatelessWidget {
@@ -18,9 +20,13 @@ class FlutterTaskApp extends StatelessWidget {
       builder: (context, child) {
         return MultiBlocProvider(
           providers: [
-            BlocProvider(create: (_) => ProductsCubit()..loadProducts()),
+            BlocProvider(
+              create: (_) => ProductsCubit()..loadProducts()),
+            BlocProvider(
+              create:
+                  (_) => CategoryCubit(CategoryRepositoryImpl())..loadCategories(),
+            ),
           ],
-
           child: MaterialApp(
             initialRoute: Routes.mainLayout,
             debugShowCheckedModeBanner: false,

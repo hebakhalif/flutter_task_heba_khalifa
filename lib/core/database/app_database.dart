@@ -17,22 +17,44 @@ class AppDatabase {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2, 
       onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE products(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT,
-            imageUrl TEXT,
-            currentPrice REAL,
-            oldPrice REAL,
-            soldCount INTEGER
-          )
-        ''');
-
+        await _createTables(db);
         await _insertSeedData(db);
+        await _insertCategorySeedData(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await _createCategoryTable(db);
+          await _insertCategorySeedData(db);
+        }
       },
     );
+  }
+
+  static Future<void> _createTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE products(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT,
+        imageUrl TEXT,
+        currentPrice REAL,
+        oldPrice REAL,
+        soldCount INTEGER
+      )
+    ''');
+
+    await _createCategoryTable(db);
+  }
+
+  static Future<void> _createCategoryTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE categories(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT,
+        imageUrl TEXT
+      )
+    ''');
   }
 
   static Future<void> _insertSeedData(Database db) async {
@@ -72,6 +94,31 @@ class AppDatabase {
     }
   }
 
+  static Future<void> _insertCategorySeedData(Database db) async {
+    final seedCategories = [
+      {
+        'title': 'موضة رجالى',
+        'imageUrl': 'assets/images/Photo Container (3).png',
+      },
+      {
+        'title': 'ساعات',
+        'imageUrl': 'assets/images/Photo Container (2).png',
+      },
+      {
+        'title': 'موبايلات',
+        'imageUrl': 'assets/images/Photo Container.png',
+      },
+      {
+        'title': 'منتجات تجميل',
+        'imageUrl': 'assets/images/Photo Container (1).png',
+      },
+    ];
+
+    for (var category in seedCategories) {
+      await db.insert('categories', category);
+    }
+  }
+
   static Future<void> insertProduct(ProductModel product) async {
     final db = await database;
     await db.insert('products', product.toMap());
@@ -86,5 +133,15 @@ class AppDatabase {
   static Future<void> clearProducts() async {
     final db = await database;
     await db.delete('products');
+  }
+
+  static Future<List<Map<String, dynamic>>> getCategories() async {
+    final db = await database;
+    return await db.query('categories');
+  }
+
+  static Future<void> clearCategories() async {
+    final db = await database;
+    await db.delete('categories');
   }
 }

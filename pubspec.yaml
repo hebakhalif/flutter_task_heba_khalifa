@@ -36,9 +36,9 @@ flutter_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/images/download__17_-removebg-preview.png"
-  adaptive_icon_background: "#B9AAE3"
-  adaptive_icon_foreground: "assets/images/download__17_-removebg-preview.png"
+  image_path: "assets/images/other.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/other.png"
 
 
   flutter_lints: ^5.0.0

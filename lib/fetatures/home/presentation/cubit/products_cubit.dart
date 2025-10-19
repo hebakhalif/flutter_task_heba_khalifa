@@ -10,7 +10,7 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   Future<void> loadProducts() async {
     emit(ProductsLoading());
-     await Future.delayed(const Duration(seconds: 2));
+     await Future.delayed(const Duration(seconds: 4));
     try {
       final products = await AppDatabase.getProducts();
       emit(ProductsLoaded(products));

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_task_heba_khalifa/core/themes/app_colors.dart';
+
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
@@ -26,30 +27,20 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-        height: height,
-        width: width,
-        child: ElevatedButton(
-          onPressed: enabled ? onPressed : null,
-          style: ElevatedButton.styleFrom(
-            backgroundColor:
-            AppColors.primaryBlue
-            // side:
-            // border?.top ??
-            //     BorderSide(color: AppColors.purple600, width: 0.4),
-            // shape: RoundedRectangleBorder(
-            //   borderRadius: BorderRadius.circular(22),
-            // ),
-          ),
-          child: Text(
-            text,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w900,
-            ),
+      height: height,
+      width: width,
+      child: ElevatedButton(
+        onPressed: enabled ? onPressed : null,
+        style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryBlue),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: textColor,
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
           ),
         ),
-      );
-    
+      ),
+    );
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task_heba_khalifa/core/routing/router.dart';
 import 'package:flutter_task_heba_khalifa/core/themes/app_text_styles.dart';
+import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/cubit/categories_cubit.dart';
+import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/cubit/categories_state.dart';
 import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/cubit/products_cubit.dart';
 import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/widget/categories_tap.dart';
 import 'package:flutter_task_heba_khalifa/fetatures/home/presentation/widget/product_card.dart';
@@ -17,7 +19,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         child: SafeArea(
           child: Column(
             children: [
@@ -38,41 +40,51 @@ class HomeScreen extends StatelessWidget {
               ),
 
               CategoriesTap(),
-              SizedBox(height: 20.h),
 
+              SizedBox(height: 10.h),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    ProductCategoryCard(
-                      title: "موضة رجالى",
-                      imageUrl: "assets/images/Photo Container (3).png",
-                      onTap: () {},
-                    ),
-                    SizedBox(width: 10.w),
-                    ProductCategoryCard(
-                      title: "ساعات",
-                      imageUrl: "assets/images/Photo Container (2).png",
-                      onTap: () {},
-                    ),
-                    SizedBox(width: 10.w),
-                    ProductCategoryCard(
-                      title: "موبايلات",
-                      imageUrl: "assets/images/Photo Container.png",
-                      onTap: () {},
-                    ),
-                    SizedBox(width: 10.w),
-                    ProductCategoryCard(
-                      title: "منتجات تجميل",
-                      imageUrl: "assets/images/Photo Container (1).png",
-                      onTap: () {},
+                    BlocBuilder<CategoryCubit, CategoryState>(
+                      builder: (context, state) {
+                        if (state is CategoryLoading) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        } else if (state is CategoryLoaded) {
+                          final categories = state.categories;
+
+                          return Row(
+                            children:
+                                categories.map((category) {
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0,
+                                    ),
+
+                                    child: ProductCategoryCard(
+                                      imageUrl: category.imageUrl,
+                                      title: category.title,
+
+                                      onTap: () {},
+                                    ),
+                                  );
+                                }).toList(),
+                          );
+                        } else if (state is CategoryError) {
+                          return Text('Error: ${state.message}');
+                        } else {
+                          return const SizedBox();
+                        }
+                      },
                     ),
                   ],
                 ),
               ),
 
               ViewRow(),
-              SizedBox(height: 10.h),
+              SizedBox(height: 6.h),
 
               Expanded(
                 child: BlocBuilder<ProductsCubit, ProductsState>(
@@ -81,7 +93,6 @@ class HomeScreen extends StatelessWidget {
                       return const Center(child: CircularProgressIndicator());
                     } else if (state is ProductsLoaded) {
                       return GridView.builder(
-                        
                         itemCount: state.products.length,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
@@ -92,7 +103,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                         itemBuilder: (context, index) {
                           final product = state.products[index];
-                          print('IMAGE URL: ${product.imageUrl}');
+                          //  print('IMAGE URL: ${product.imageUrl}');
                           return ProductCard(
                             imageUrl: product.imageUrl,
                             title: product.title,
@@ -109,9 +120,7 @@ class HomeScreen extends StatelessWidget {
                       return Center(child: Text('حدث خطأ: ${state.message}'));
                     } else {
                       return const Center(child: Text('لا توجد منتجات حالياً'));
-                      
                     }
-                    
                   },
                 ),
               ),
